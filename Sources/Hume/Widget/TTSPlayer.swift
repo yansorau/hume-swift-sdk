@@ -42,6 +42,7 @@
     
     public func stop() async {
       await _wavPlayer?.clearQueue()
+      await _pcmPlayer?.clearQueue()
     }
       
     // MARK: - Playback
