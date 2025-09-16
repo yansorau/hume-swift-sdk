@@ -8,7 +8,7 @@
 
   import AVFoundation
 
-  final class RawAudioPlayer: Sendable {
+  public final class RawAudioPlayer: Sendable {
     var meteredSourceNode: MeteredAudioSourceNode!
     var isCrossfadeEnabled: Bool = false
     fileprivate var audioQueue: [Data] = []
@@ -17,7 +17,11 @@
 
     // Fade-in/out config
     private var isStartingPlayback = true
-    private var wasSilenceLastTime = true
+    private var wasSilenceLastTime = true {
+      didSet {
+        isEmptyBlock(wasSilenceLastTime)
+      }
+    }
     private let fadeLength = 1024
 
     // Crossfade configuration
@@ -61,6 +65,8 @@
       }
 
     }
+    
+    public var isEmptyBlock = { (isEmpty: Bool) in }
 
     private func supplyAudioData(
       isSilence: UnsafeMutablePointer<ObjCBool>,
