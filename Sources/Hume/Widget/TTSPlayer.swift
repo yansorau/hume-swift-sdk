@@ -39,7 +39,12 @@
       case .mp3: try await playMp3(soundClip: soundClip)
       }
     }
-
+    
+    public func stop() async {
+      await _wavPlayer?.clearQueue()
+      await _pcmPlayer?.clearQueue()
+    }
+      
     // MARK: - Playback
     private func playPcm(soundClip: SoundClip) async throws {
       let player = try await getPcmPlayer(format: defaultPcmFormat)
