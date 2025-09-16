@@ -24,7 +24,7 @@
     }
 
     // MARK: - Private properties
-    public var rawAudioPlayer: RawAudioPlayer
+    private var rawAudioPlayer: RawAudioPlayer
 
     private var isMeteringEnabled: Bool = false
     private var meteringCallback: ((Float) -> Void)?

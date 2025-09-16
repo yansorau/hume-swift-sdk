@@ -44,8 +44,6 @@
       await _wavPlayer?.clearQueue()
     }
       
-    public var isEmptyBlock = { (isEmpty: Bool) in }
-    
     // MARK: - Playback
     private func playPcm(soundClip: SoundClip) async throws {
       let player = try await getPcmPlayer(format: defaultPcmFormat)
@@ -118,7 +116,6 @@
       }
       Logger.debug("Creating new SoundPlayer with format \(format.prettyPrinted)")
       _wavPlayer = SoundPlayer(format: format)
-      await _wavPlayer?.rawAudioPlayer.isEmptyBlock = isEmptyBlock
       try await audioHub.addNode(_wavPlayer!.audioSourceNode, format: format)
       return _wavPlayer!
     }
